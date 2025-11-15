@@ -1,0 +1,74 @@
+<%= form_with(model: note, class: "note-form") do |form| %>
+  <% if note.errors.any? %>
+    <div class="error-container">
+      <h3>⚠️ <%= pluralize(note.errors.count, "error") %> prevented this note from being saved:</h3>
+      <ul class="error-list">
+        <% note.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :category, "Category" %>
+    <%= form.select :category, 
+        Note::CATEGORIES.map { |c| [c[:name], c[:name]] },
+        { prompt: "Select a category" },
+        class: "form-control category-select" %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :title, "Title" %>
+    <%= form.text_field :title, 
+        placeholder: "Give your note a catchy title...", 
+        class: "form-control",
+        maxlength: 100,
+        id: "note-title" %>
+    <div class="char-counter">
+      <span id="title-counter">0</span> / 100 characters
+    </div>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :content, "Content" %>
+    <%= form.text_area :content, 
+        rows: 12, 
+        placeholder: "Write your thoughts here...", 
+        class: "form-control",
+        maxlength: 5000,
+        id: "note-content" %>
+    <div class="char-counter">
+      <span id="content-counter">0</span> / 5000 characters
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= form.submit "💾 Save Note", class: "btn btn-primary btn-large" %>
+    <%= link_to "Cancel", note.persisted? ? note : notes_path, class: "btn btn-secondary" %>
+  </div>
+<% end %>
+
+<script>
+  // Character counter
+  function updateCounter(inputId, counterId, currentLength) {
+    document.getElementById(counterId).textContent = currentLength;
+  }
+  
+  const titleInput = document.getElementById('note-title');
+  const contentInput = document.getElementById('note-content');
+  
+  if (titleInput) {
+    updateCounter('note-title', 'title-counter', titleInput.value.length);
+    titleInput.addEventListener('input', (e) => {
+      updateCounter('note-title', 'title-counter', e.target.value.length);
+    });
+  }
+  
+  if (contentInput) {
+    updateCounter('note-content', 'content-counter', contentInput.value.length);
+    contentInput.addEventListener('input', (e) => {
+      updateCounter('note-content', 'content-counter', e.target.value.length);
+    });
+  }
+</script>

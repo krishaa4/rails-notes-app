@@ -1,0 +1,71 @@
+<header class="app-header">
+  <h1 class="app-title">📝 My Notes</h1>
+  <p class="app-subtitle">Organize your thoughts beautifully</p>
+</header>
+
+<div class="toolbar">
+  <div class="search-box">
+    <%= form_with(url: notes_path, method: :get, local: true, class: "search-form") do %>
+      <%= text_field_tag :search, params[:search], 
+          placeholder: "🔍 Search notes...", 
+          class: "search-input" %>
+    <% end %>
+  </div>
+  
+  <div class="category-filters">
+    <%= link_to "All", notes_path, 
+        class: "filter-btn #{params[:category].nil? ? 'active' : ''}" %>
+    <% @categories.each do |cat| %>
+      <%= link_to cat[:name], notes_path(category: cat[:name]), 
+          class: "filter-btn #{params[:category] == cat[:name] ? 'active' : ''}", 
+          style: "border-color: #{cat[:color]};" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="quick-add">
+  <p class="quick-add-label">Quick Add:</p>
+  <div class="category-buttons">
+    <% @categories.each do |cat| %>
+      <%= link_to new_note_path(category: cat[:name]), 
+          class: "category-btn", 
+          style: "background: linear-gradient(135deg, #{cat[:color]}, #{cat[:color]}99);" do %>
+        <span class="category-icon">+</span>
+        <%= cat[:name] %>
+      <% end %>
+    <% end %>
+  </div>
+</div>
+
+<div class="notes-grid">
+  <% if @notes.empty? %>
+    <div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <h3>No notes yet</h3>
+      <p>Create your first note to get started!</p>
+    </div>
+  <% else %>
+    <% @notes.each do |note| %>
+      <div class="note-card" style="border-left: 4px solid <%= note.color %>;">
+        <div class="note-header">
+          <span class="note-category" style="background-color: <%= note.color %>20; color: <%= note.color %>;">
+            <%= note.category %>
+          </span>
+          <span class="note-date"><%= time_ago_in_words(note.created_at) %> ago</span>
+        </div>
+        
+        <%= link_to note, class: "note-link" do %>
+          <h3 class="note-title"><%= note.title %></h3>
+          <p class="note-preview"><%= truncate(note.content, length: 120) %></p>
+        <% end %>
+        
+        <div class="note-actions">
+          <%= link_to "✏️ Edit", edit_note_path(note), class: "action-btn edit-btn" %>
+          <%= button_to "🗑️ Delete", note, method: :delete, 
+              data: { confirm: "Are you sure you want to delete this note?" }, 
+              class: "action-btn delete-btn" %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>
