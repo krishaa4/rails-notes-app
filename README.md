@@ -1,24 +1,49 @@
-# README
+# 📝 Notes App
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A simple notes application built with Ruby on Rails as a learning project. Create, organize, and search through your notes with basic category filtering.
 
-Things you may want to cover:
+## Features
 
-* Ruby version
+- Create, edit, and delete notes
+- Organize notes by category (Personal, Work, Ideas, Important, Todo)
+- Search notes by title or content
+- Filter notes by category
+- Character limit validation
+- Basic responsive design
 
-* System dependencies
+## Tech Stack
 
-* Configuration
+- Ruby on Rails 8.0.4
+- SQLite3
+- CSS 
 
-* Database creation
+## Installation
+```bash
+git clone https://github.com/krishaa4/rails-notes-app.git
+cd rails-notes-app
+bundle install
+rails db:migrate
+rails server
+```
 
-* Database initialization
+Visit `http://localhost:3000`
 
-* How to run the test suite
+## What I Learned
 
-* Services (job queues, cache servers, search engines, etc.)
+This is my Rails project focusing on:
+- Understanding MVC architecture
+- Implementing CRUD operations
+- Working with database queries and scopes
+- Building search and filter functionality
+- Form validation
+- Basic styling with CSS
 
-* Deployment instructions
+## Future Improvements
 
-* ...
+- Add user authentication
+- Implement markdown support
+- Add note tags
+- Improve mobile responsiveness
+```
+
+---
